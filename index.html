@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 4th Year Together</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+        }
+
+        .blurry-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgb(175, 140, 153);
+            background-size: cover;
+            background-position: center;
+            filter: blur(10px);
+            z-index: -1;
+        }
+
+        .ribbon-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .ribbon {
+            width: 600px;
+            height: 100px;
+            background-color: #92687d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: white;
+            position: relative;
+        }
+
+        
+        @keyframes cut-animation {
+            0% { clip-path: inset(0 100% 0 0); }
+            100% { clip-path: inset(0 0 0 0); }
+        }
+
+        .main-page {
+            display: none;
+            background-color: #ffebf3;
+            min-height: 100vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .content {
+            padding-top: 100px;
+            text-align: center;
+        }
+
+        .typing-text {
+            font-size: 5vw;
+            font-family:'Pacifico', cursive;
+            color: #d13e8a;
+            white-space: pre;
+            animation: 30s typing-animation infinite;
+        }
+
+        .balloons {
+            position: fixed;
+            bottom: -200px;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            pointer-events: none;
+            animation: rise 3s ease-out forwards;
+        }
+
+        @keyframes rise {
+            0% { bottom: -200px; }
+            100% { bottom: 100vh; }
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: 0;
+            width: 50px;
+            height: 65px;
+            background-color: #ff69b4;
+            border-radius: 50%;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .balloon:before {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 20px;
+            width: 10px;
+            height: 10px;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+
+        .balloon:nth-child(1) { left: 10%; animation-duration: 10s; }
+        .balloon:nth-child(2) { left: 25%; animation-duration: 10s; background-color: #ffc107; }
+        .balloon:nth-child(3) { left: 40%; animation-duration: 10s; background-color: #00bcd4; }
+        .balloon:nth-child(4) { left: 55%; animation-duration: 10s; background-color: #9c27b0; }
+        .balloon:nth-child(5) { left: 70%; animation-duration: 10s; background-color: #4caf50; }
+        .balloon:nth-child(6) { left: 85%; animation-duration: 10s; background-color: #f44336; }
+        .balloon:nth-child(1) { left: 13%; animation-duration: 10s; }
+        .balloon:nth-child(2) { left: 27%; animation-duration: 10s; background-color: #ffc107; }
+        .balloon:nth-child(3) { left: 43%; animation-duration: 10s; background-color: #00bcd4; }
+        .balloon:nth-child(4) { left: 58%; animation-duration: 10s; background-color: #9c27b0; }
+        .balloon:nth-child(5) { left: 73%; animation-duration: 10s; background-color: #4caf50; }
+        .balloon:nth-child(6) { left: 88%; animation-duration: 10s; background-color: #f44336; }
+         .balloon:nth-child(1) { left: 15%; animation-duration: 10s; }
+        .balloon:nth-child(2) { left: 30%; animation-duration: 10s; background-color: #ffc107; }
+        .balloon:nth-child(3) { left: 46%; animation-duration: 10s; background-color: #00bcd4; }
+        .balloon:nth-child(4) { left: 60%; animation-duration: 10s; background-color: #9c27b0; }
+        .balloon:nth-child(5) { left: 75%; animation-duration: 10s; background-color: #4caf50; }
+        .balloon:nth-child(6) { left: 90%; animation-duration: 10s; background-color: #f44336; }
+        .balloon:nth-child(1) { left: 20%; animation-duration: 10s; }
+        .balloon:nth-child(2) { left: 35%; animation-duration: 10s; background-color: #ffc107; }
+        .balloon:nth-child(3) { left: 53%; animation-duration: 10s; background-color: #00bcd4; }
+        .balloon:nth-child(4) { left: 65%; animation-duration: 10s; background-color: #9c27b0; }
+        .balloon:nth-child(5) { left: 82%; animation-duration: 10s; background-color: #4caf50; }
+        .balloon:nth-child(6) { left: 90%; animation-duration: 10s; background-color: #f44336; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        .image-gallery {
+            padding: 50px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .image-frame {
+            width: 80%;
+            max-width: 600px;
+            margin: 30px 0;
+            border: 10px solid white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .image-frame.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-frame img {
+            width: 100%;
+            display: block;
+        }
+
+        .card-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .card {
+            width: 80%;
+            max-width: 500px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .dua-text {
+            font-size: 1.5em;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .thanks-text {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #d13e8a;
+        }
+
+        .curtains-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .curtain {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background-color: #a52a2a;
+            transition: transform 1.5s ease-in-out;
+        }
+
+        .curtain.left {
+            left: 0;
+            transform: translateX(-100%);
+        }
+
+        .curtain.right {
+            right: 0;
+            transform: translateX(100%);
+        }
+
+        .curtains-closed .left {
+            transform: translateX(0);
+        }
+
+        .curtains-closed .right {
+            transform: translateX(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="background-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="blurry-background"></div>
+
+    <div class="ribbon-container" id="ribbon-container">
+        <div class="ribbon">❤ TAHAYKA ❤ <br>
+            Its start from 6th November 2021.
+        </div>
+        
+    </div>
+
+    <div class="main-page" id="main-page">
+        <div class="content">
+            <h1 class="typing-text" id="typing-text"></h1>
+            <div class="balloons" id="balloons" style="display: none;">
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+            </div>
+        </div>
+    
+        <div class="image-gallery" id="image-gallery">
+            <!-- Images will be added here by JavaScript -->
+        </div>
+
+        <div class="card-section">
+            <div class="card">
+                <p class="dua-text" id="dua-text"></p>
+                <p class="thanks-text" id="thanks-text"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="curtains-container" id="curtains-container">
+        <div class="curtain left"></div>
+        <div class="curtain right"></div>
+    </div>
+
+    <script>
+        const ribbonContainer = document.getElementById('ribbon-container');
+        const mainPage = document.getElementById('main-page');
+        const backgroundMusic = document.getElementById('background-music');
+        const typingText = document.getElementById('typing-text');
+        const balloons = document.getElementById('balloons');
+        const imageGallery = document.getElementById('image-gallery');
+        const duaText = document.getElementById('dua-text');
+        const thanksText = document.getElementById('thanks-text');
+        const curtainsContainer = document.getElementById('curtains-container');
+
+        const textToWrite = "Happy 4th Year Together";
+        const duaWords = "Hi sweetheart \n It’s me, Malayka Atta. You already know me very well — and you know this day is all about us.I want to tell you how deeply I appreciate everything you’ve done for me. You are truly special to me. Our bond is so much more than friendship — you’re my sister from another mother. 💕We’ve shared four beautiful years together, and Insha’Allah, our bond will last until the very last breath of my life. \n \n With love always, \n  TAHAYKA ❤ 💫";
+        const thanksMessage = "Thanks to be in my Life";
+        let charIndex = 0;
+        let duaCharIndex = 0;
+
+        const imageSources = [
+            "image1.jpg",
+            "image2.jpg",
+            "image3.jpg",
+            "image4.jpg",
+            "image5.jpg",
+            "image6.jpg",
+            "image7.jpg",
+            "image8.jpg",
+            "image9.jpg",
+            "image10.jpg",
+            "image11.jpg",
+            "image12.jpg"
+        ];
+
+        ribbonContainer.addEventListener('click', () => {
+            ribbonContainer.classList.add('cut');
+            setTimeout(() => {
+                ribbonContainer.style.display = 'none';
+                document.querySelector('.blurry-background').style.filter = 'none';
+                document.body.style.overflow = 'auto';
+                mainPage.style.display = 'block';
+                backgroundMusic.play().catch(error => {
+                    console.log("Autoplay was prevented: ", error);
+                });
+                typeWriter();
+            }, 500);
+        });
+
+        function typeWriter() {
+            if (charIndex < textToWrite.length) {
+                typingText.innerHTML += textToWrite.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 150);
+            } else {
+                setTimeout(() => {
+                    balloons.style.display = 'block';
+                }, 500);
+            }
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        shuffleArray(imageSources);
+        imageSources.forEach(src => {
+            const frame = document.createElement('div');
+            frame.classList.add('image-frame');
+            const img = document.createElement('img');
+            img.src = src;
+            frame.appendChild(img);
+            imageGallery.appendChild(frame);
+        });
+
+        const imageFrames = document.querySelectorAll('.image-frame');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+
+        imageFrames.forEach(frame => {
+            observer.observe(frame);
+        });
+        
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    typeDua();
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.8 });
+        
+        cardObserver.observe(document.querySelector('.card-section'));
+
+        function typeDua() {
+            if (duaCharIndex < duaWords.length) {
+                duaText.innerHTML += duaWords.charAt(duaCharIndex);
+                duaCharIndex++;
+                setTimeout(typeDua, 50);
+            } else {
+                thanksText.textContent = thanksMessage;
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
+                curtainsContainer.classList.add('curtains-closed');
+            }
+        });
+
+    </script>
+</body>
+</html>
